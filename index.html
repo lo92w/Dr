@@ -1,0 +1,1402 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أ.د. عبدالله المهداوي | استشارات نفسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0F1320;
+  --bg-elev:#171C2C;
+  --bg-elev-2:#1F2540;
+  --gold:#C9A769;
+  --gold-bright:#E0C088;
+  --teal:#5C9C8F;
+  --text:#ECE7DC;
+  --text-muted:#8E96AC;
+  --border:#2A3150;
+  --danger:#C2685A;
+  --danger-bright:#D98B7E;
+  --radius:14px;
+  --radius-sm:9px;
+  --font-display:'Aref Ruqaa', serif;
+  --font-body:'Tajawal', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+  --container:1080px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea,select{font-family:inherit;}
+h1,h2,h3{font-family:var(--font-display);margin:0;font-weight:700;}
+p{margin:0;}
+.container{max-width:var(--container);margin:0 auto;padding-inline:20px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--gold-bright);
+  outline-offset:2px;
+}
+
+/* ============ LOADING ============ */
+#loading{
+  position:fixed;inset:0;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;flex-direction:column;gap:18px;
+}
+.loading-ring{
+  width:46px;height:46px;border-radius:50%;
+  border:2px solid var(--border);border-top-color:var(--gold);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loading p{color:var(--text-muted);font-size:14px;}
+
+/* ============ EYEBROW / HEADING ============ */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.12em;
+  color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--gold);display:inline-block;}
+.section-heading{
+  font-size:clamp(26px,4vw,36px);
+  margin-bottom:8px;
+}
+.section-sub{color:var(--text-muted);font-size:15.5px;max-width:560px;margin-bottom:34px;}
+.section{padding-block:78px;}
+.section-divider{height:1px;background:linear-gradient(to left,transparent,var(--border),transparent);}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:999px;border:1px solid transparent;
+  font-size:15px;font-weight:500;transition:transform .15s ease, box-shadow .25s ease, background .2s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+  color:#1A1407;
+}
+.btn-primary:hover{box-shadow:0 0 0 6px rgba(201,167,105,.18);transform:translateY(-1px);}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
+.btn-sm{padding:8px 16px;font-size:13.5px;border-radius:999px;}
+.btn-danger{background:transparent;border-color:var(--danger);color:var(--danger-bright);}
+.btn-danger:hover{background:rgba(194,104,90,.12);}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:500;
+  background:rgba(15,19,32,.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding-block:16px;}
+.brand{display:flex;flex-direction:column;}
+.brand-name{font-family:var(--font-display);font-size:19px;color:var(--text);}
+.brand-title{font-size:11px;color:var(--text-muted);letter-spacing:.04em;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{font-size:14.5px;color:var(--text-muted);transition:color .2s;}
+.nav-links a:hover{color:var(--gold-bright);}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);}
+.mobile-nav{display:none;flex-direction:column;gap:4px;padding-block:14px;border-top:1px solid var(--border);}
+.mobile-nav a{padding:10px 4px;color:var(--text-muted);font-size:15px;}
+.mobile-nav.open{display:flex;}
+@media (max-width:840px){
+  .nav-links{display:none;}
+  .nav-toggle{display:inline-flex;}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding-block:88px 70px;overflow:hidden;}
+.hero-glow{
+  position:absolute;inset-inline-start:50%;top:-120px;
+  width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle, rgba(201,167,105,.30), transparent 70%);
+  transform:translateX(-50%);
+  animation:breathe 6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes breathe{0%,100%{opacity:.5;transform:translateX(-50%) scale(1);}50%{opacity:.85;transform:translateX(-50%) scale(1.1);}}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:680px;margin:0 auto;}
+.hero-name{font-size:clamp(36px,6vw,58px);color:var(--text);margin-bottom:10px;}
+.hero-role{color:var(--gold-bright);font-size:16px;margin-bottom:26px;}
+.hero-tagline{font-size:clamp(17px,2.4vw,21px);color:var(--text-muted);margin-bottom:36px;line-height:1.8;}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* ============ TRUST BAR ============ */
+.trust-bar{padding-block:26px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.trust-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.trust-chip{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);
+  border:1px solid var(--border);border-radius:999px;padding:9px 18px;
+}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:start;}
+.about-bio{color:var(--text-muted);font-size:16px;line-height:1.95;}
+.focus-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+.focus-card h3{font-size:16px;font-family:var(--font-body);font-weight:700;color:var(--text);margin-bottom:16px;}
+.tag-list{display:flex;flex-wrap:wrap;gap:9px;}
+.tag{
+  font-size:13px;background:var(--bg-elev-2);border:1px solid var(--border);
+  color:var(--text-muted);padding:7px 14px;border-radius:999px;
+}
+@media (max-width:780px){.about-grid{grid-template-columns:1fr;}}
+
+/* ============ PRIVACY CARDS ============ */
+.privacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.privacy-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+.privacy-card .ico{width:34px;height:34px;margin-bottom:18px;color:var(--teal);}
+.privacy-card h3{font-family:var(--font-body);font-size:17px;font-weight:700;margin-bottom:10px;color:var(--text);}
+.privacy-card p{color:var(--text-muted);font-size:14.5px;line-height:1.8;}
+@media (max-width:780px){.privacy-grid{grid-template-columns:1fr;}}
+
+/* ============ CARDS / GRIDS ============ */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+@media (max-width:880px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+.content-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;}
+.content-card h3{font-family:var(--font-body);font-size:17px;font-weight:700;color:var(--text);}
+.content-card p{color:var(--text-muted);font-size:14.5px;}
+.card-meta{font-family:var(--font-mono);font-size:12px;color:var(--teal);}
+.read-more{color:var(--gold);font-size:13.5px;align-self:flex-start;}
+
+.book-cover{
+  width:100%;aspect-ratio:3/4;border-radius:var(--radius-sm);overflow:hidden;
+  background:linear-gradient(160deg,var(--bg-elev-2),var(--bg));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;
+}
+.book-cover img{width:100%;height:100%;object-fit:cover;}
+.book-cover span{font-family:var(--font-display);font-size:19px;color:var(--gold-bright);line-height:1.5;}
+
+.empty-state{
+  border:1px dashed var(--border);border-radius:var(--radius);
+  padding:46px 24px;text-align:center;color:var(--text-muted);font-size:14.5px;
+  grid-column:1/-1;
+}
+
+/* ============ BOOKING ============ */
+.booking-wrap{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:32px;}
+.slot-date-group{margin-bottom:22px;}
+.slot-date-label{font-size:14px;color:var(--text-muted);margin-bottom:10px;}
+.slot-pills{display:flex;flex-wrap:wrap;gap:10px;}
+.slot-pill{
+  font-family:var(--font-mono);font-size:13.5px;
+  border:1px solid var(--border);border-radius:999px;padding:10px 18px;
+  background:var(--bg-elev-2);color:var(--text);transition:all .2s;
+}
+.slot-pill:hover{border-color:var(--teal);}
+.slot-pill.selected{
+  background:var(--teal);border-color:var(--teal);color:#0E1B17;
+  animation:breathe 3.2s ease-in-out infinite;
+}
+.form-row{margin-bottom:18px;}
+.form-row label{display:block;font-size:13.5px;color:var(--text-muted);margin-bottom:8px;}
+.form-row input[type=text],.form-row input[type=tel],.form-row input[type=email],.form-row input[type=date],.form-row input[type=time],.form-row input[type=number],.form-row input[type=password],.form-row textarea,.form-row select{
+  width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;color:var(--text);font-size:14.5px;
+}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--gold);}
+.form-row textarea{resize:vertical;min-height:90px;}
+.radio-group{display:flex;gap:18px;}
+.radio-group label{display:flex;align-items:center;gap:7px;color:var(--text);font-size:14.5px;}
+.confirm-box{
+  border:1px solid var(--teal);background:rgba(92,156,143,.1);border-radius:var(--radius);
+  padding:22px;text-align:center;color:var(--text);
+}
+.field-hint{font-size:12px;color:var(--text-muted);margin-top:6px;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding-block:50px 28px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+.footer-grid h4{font-family:var(--font-body);font-size:14px;color:var(--text);margin-bottom:14px;}
+.footer-grid p,.footer-grid a{color:var(--text-muted);font-size:14px;}
+.footer-grid .flink{display:block;margin-bottom:9px;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:22px;font-size:12.5px;color:var(--text-muted);flex-wrap:wrap;gap:10px;}
+@media (max-width:780px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ============ WHATSAPP FAB ============ */
+.wa-fab{
+  position:fixed;bottom:24px;left:24px;z-index:400;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--teal);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.wa-fab svg{width:26px;height:26px;color:#0E1B17;}
+
+/* ============ ADMIN GATE ============ */
+.overlay{
+  position:fixed;inset:0;background:rgba(8,10,18,.78);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;
+}
+.gate-box{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+  padding:34px;max-width:380px;width:100%;
+}
+.gate-box h2{font-size:20px;font-family:var(--font-body);font-weight:700;margin-bottom:6px;color:var(--text);}
+.gate-box .gate-sub{color:var(--text-muted);font-size:13.5px;margin-bottom:24px;}
+.gate-actions{display:flex;gap:10px;margin-top:8px;}
+.gate-note{font-size:11.5px;color:var(--text-muted);margin-top:14px;line-height:1.7;}
+.gate-error{color:var(--danger-bright);font-size:13px;margin-bottom:14px;}
+
+/* ============ ADMIN ============ */
+.admin-shell{min-height:100vh;}
+.admin-top{
+  display:flex;align-items:center;justify-content:space-between;padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.admin-title{font-family:var(--font-body);font-weight:700;font-size:17px;}
+.admin-tabs{display:flex;gap:6px;overflow-x:auto;padding-block:16px;border-bottom:1px solid var(--border);}
+.admin-tab-btn{
+  white-space:nowrap;padding:9px 18px;border-radius:999px;border:1px solid var(--border);
+  background:transparent;color:var(--text-muted);font-size:13.5px;
+}
+.admin-tab-btn.active{background:var(--gold);color:#1A1407;border-color:var(--gold);}
+.admin-panel{padding-block:30px;}
+.admin-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:18px;}
+.admin-card h3{font-family:var(--font-body);font-weight:700;font-size:15.5px;margin-bottom:4px;}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:680px){.row-2{grid-template-columns:1fr;}}
+.list-item{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.list-item:last-child{border-bottom:none;}
+.list-item-main{flex:1;}
+.list-item-title{font-weight:500;color:var(--text);font-size:15px;margin-bottom:4px;}
+.list-item-sub{font-size:13px;color:var(--text-muted);}
+.list-item-actions{display:flex;gap:8px;flex-shrink:0;}
+.badge{font-size:11.5px;padding:4px 11px;border-radius:999px;font-family:var(--font-mono);}
+.badge-pending{background:rgba(201,167,105,.18);color:var(--gold-bright);}
+.badge-confirmed{background:rgba(92,156,143,.2);color:var(--teal);}
+.badge-cancelled{background:rgba(194,104,90,.16);color:var(--danger-bright);}
+.toast{
+  position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);
+  background:var(--bg-elev-2);border:1px solid var(--gold);color:var(--text);
+  padding:13px 24px;border-radius:999px;font-size:14px;z-index:2000;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+</style>
+</head>
+<body>
+<div id="loading"><div class="loading-ring"></div><p>تجهيز المساحة...</p></div>
+<div id="app"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+  onSnapshot, runTransaction
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+/* ============================================================
+   FIREBASE CONFIG
+   استبدل القيم التالية بإعدادات مشروعك الخاص — تجدها في:
+   Firebase Console → إعدادات المشروع (Project settings) → تطبيقات الويب
+============================================================ */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnOv86zusZH8EX7GeCmY1CShoyMwQywDY",
+  authDomain: "dr-ab-46cb5.firebaseapp.com",
+  projectId: "dr-ab-46cb5",
+  storageBucket: "dr-ab-46cb5.firebasestorage.app",
+  messagingSenderId: "906867643645",
+  appId: "1:906867643645:web:6b94a916545af8aee49a94",
+  measurementId: "G-MQL7FXYB43"
+};
+
+const CONFIG_MISSING = false;
+
+let app, db, auth;
+app = initializeApp(firebaseConfig);
+db = getFirestore(app);
+auth = getAuth(app);
+
+function col(name) {
+  return collection(db, name);
+}
+
+function docRef(name, id) {
+  return doc(db, name, id);
+}
+
+/* ============================================================
+   DATA LAYER
+============================================================ */
+const DEFAULT_SETTINGS = {
+  phone:'', email:'',
+  bio:'أستاذ متخصص في الإرشاد والعلاج النفسي بجامعة الملك عبدالعزيز، وممارس مرخّص من الهيئة السعودية للتخصصات الصحية. يقدّم جلسات استشارية فردية عن بُعد بأسلوب علمي وهادئ.',
+  focusAreas:['القلق','الاكتئاب','ضغوط الحياة والعمل','العلاقات الأسرية','تطوير الذات'],
+  profileImageUrl:''
+};
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+
+/* ============================================================
+   STATE
+============================================================ */
+let data = {
+  settings: {...DEFAULT_SETTINGS},
+  slots:[], bookings:[], articles:[], books:[], workshops:[], workshopRegs:[], testimonials:[]
+};
+const state = {
+  view:'site',
+  mobileNavOpen:false,
+  selectedSlotId:null,
+  adminUnlocked:false,
+  currentUserEmail:null,
+  gateBusy:false,
+  adminTab:'settings',
+  gateMode:null,
+  gateError:'',
+  expandedArticle:null,
+  openAdd:{},
+  editing:{},
+  workshopRegOpen:{},
+  toast:null
+};
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const arDays=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const arMonths=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtDate(dateStr){
+  const d=new Date(dateStr+'T00:00:00');
+  if(isNaN(d)) return dateStr;
+  return `${arDays[d.getDay()]}، ${d.getDate()} ${arMonths[d.getMonth()]}`;
+}
+function fmtTime(t){
+  if(!t) return '';
+  let [h,m]=t.split(':').map(Number);
+  const period = h>=12?'م':'ص';
+  let h12=h%12; if(h12===0)h12=12;
+  return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+}
+function todayStr(){
+  const d=new Date();
+  return d.toISOString().slice(0,10);
+}
+function esc(str){
+  if(str===undefined||str===null) return '';
+  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function nl2br(str){ return esc(str).replace(/\n/g,'<br>'); }
+function truncate(str,n){ if(!str) return ''; return str.length>n ? str.slice(0,n).trim()+'…' : str; }
+function showToast(msg){
+  state.toast = msg;
+  render();
+  setTimeout(()=>{ state.toast=null; render(); }, 2600);
+}
+function mapAuthError(code){
+  const map = {
+    'auth/invalid-credential':'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+    'auth/wrong-password':'كلمة المرور غير صحيحة',
+    'auth/user-not-found':'لا يوجد حساب بهذا البريد',
+    'auth/invalid-email':'صيغة البريد الإلكتروني غير صحيحة',
+    'auth/too-many-requests':'محاولات كثيرة، يرجى الانتظار قليلاً ثم المحاولة مجددًا',
+    'auth/unauthorized-domain':'هذا النطاق غير مصرّح له بتسجيل الدخول — أضفه ضمن النطاقات المعتمدة في Firebase Authentication',
+    'auth/network-request-failed':'تعذّر الاتصال بالخادم، تحقق من الإنترنت'
+  };
+  return map[code] || 'حدث خطأ غير متوقع، حاول مرة أخرى';
+}
+
+/* ============================================================
+   INIT — Firestore realtime listeners + Auth state
+============================================================ */
+const PUBLIC_COLLECTIONS = ['settings','slots','articles','books','workshops','testimonials'];
+const loadedSet = new Set();
+let initialRenderDone = false;
+let unsubBookings = null, unsubWorkshopRegs = null;
+
+function markLoaded(name){
+  loadedSet.add(name);
+  if(!initialRenderDone && loadedSet.size === PUBLIC_COLLECTIONS.length){
+    initialRenderDone = true;
+    const loadingEl = document.getElementById('loading');
+    if(loadingEl) loadingEl.remove();
+  }
+  render();
+}
+
+function init(){
+  if(CONFIG_MISSING){
+    const loadingEl = document.getElementById('loading');
+    if(loadingEl) loadingEl.remove();
+    render();
+    return;
+  }
+
+  onSnapshot(docRef('settings','main'), snap=>{
+    data.settings = snap.exists() ? {...DEFAULT_SETTINGS, ...snap.data()} : {...DEFAULT_SETTINGS};
+    markLoaded('settings');
+  }, err=>{ console.error('settings', err); markLoaded('settings'); });
+
+  onSnapshot(col('slots'), snap=>{
+    data.slots = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    markLoaded('slots');
+  }, err=>{ console.error('slots', err); markLoaded('slots'); });
+
+  onSnapshot(col('articles'), snap=>{
+    data.articles = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    markLoaded('articles');
+  }, err=>{ console.error('articles', err); markLoaded('articles'); });
+
+  onSnapshot(col('books'), snap=>{
+    data.books = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    markLoaded('books');
+  }, err=>{ console.error('books', err); markLoaded('books'); });
+
+  onSnapshot(col('workshops'), snap=>{
+    data.workshops = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    markLoaded('workshops');
+  }, err=>{ console.error('workshops', err); markLoaded('workshops'); });
+
+  onSnapshot(col('testimonials'), snap=>{
+    data.testimonials = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    markLoaded('testimonials');
+  }, err=>{ console.error('testimonials', err); markLoaded('testimonials'); });
+
+  onAuthStateChanged(auth, user=>{
+    state.adminUnlocked = !!user;
+    state.currentUserEmail = user ? user.email : null;
+    if(user){
+      unsubBookings = onSnapshot(col('bookings'), snap=>{
+        data.bookings = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        render();
+      }, err=>console.error('bookings', err));
+      unsubWorkshopRegs = onSnapshot(col('workshopRegs'), snap=>{
+        data.workshopRegs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        render();
+      }, err=>console.error('workshopRegs', err));
+    }else{
+      if(unsubBookings){ unsubBookings(); unsubBookings=null; }
+      if(unsubWorkshopRegs){ unsubWorkshopRegs(); unsubWorkshopRegs=null; }
+      data.bookings = []; data.workshopRegs = [];
+    }
+    render();
+  });
+}
+
+/* ============================================================
+   ACTIONS — PUBLIC SITE
+============================================================ */
+async function submitBooking(form){
+  const slotId = state.selectedSlotId;
+  const slot = data.slots.find(s=>s.id===slotId);
+  if(!slot){ showToast('يرجى اختيار موعد أولاً'); return; }
+  const name = form.name.value.trim();
+  const contactType = form.contactType.value;
+  const contact = form.contact.value.trim();
+  const note = form.note.value.trim();
+  if(!name || !contact){ showToast('يرجى تعبئة الحقول المطلوبة'); return; }
+
+  const submitBtn = form.querySelector('button[type=submit]');
+  if(submitBtn) submitBtn.disabled = true;
+
+  const bookingData = {
+    slotId, name, contactType, contact, note,
+    status:'pending', createdAt:new Date().toISOString(),
+    slotDate:slot.date, slotTime:slot.time
+  };
+  try{
+    await runTransaction(db, async (tx)=>{
+      const slotSnap = await tx.get(docRef('slots', slotId));
+      if(!slotSnap.exists() || slotSnap.data().booked) throw new Error('SLOT_TAKEN');
+      tx.update(docRef('slots', slotId), { booked:true });
+      tx.set(doc(col('bookings')), bookingData);
+    });
+    state.selectedSlotId = null;
+    state.bookingConfirmed = bookingData;
+    render();
+  }catch(e){
+    if(submitBtn) submitBtn.disabled = false;
+    if(e && e.message==='SLOT_TAKEN'){ showToast('عذرًا، تم حجز هذا الموعد للتو — اختر موعدًا آخر'); }
+    else{ console.error(e); showToast('حدث خطأ، حاول مرة أخرى'); }
+  }
+}
+
+async function registerWorkshop(workshopId, form){
+  const name = form.name.value.trim();
+  const contact = form.contact.value.trim();
+  if(!name || !contact){ showToast('يرجى تعبئة الاسم ووسيلة التواصل'); return; }
+
+  const submitBtn = form.querySelector('button[type=submit]');
+  if(submitBtn) submitBtn.disabled = true;
+
+  try{
+    await runTransaction(db, async (tx)=>{
+      const wSnap = await tx.get(docRef('workshops', workshopId));
+      if(!wSnap.exists()) throw new Error('NOT_FOUND');
+      const wData = wSnap.data();
+      const cap = wData.capacity ? Number(wData.capacity) : null;
+      const current = wData.registrationCount || 0;
+      if(cap !== null && current >= cap) throw new Error('FULL');
+      tx.update(docRef('workshops', workshopId), { registrationCount: current + 1 });
+      tx.set(doc(col('workshopRegs')), { workshopId, name, contact, createdAt:new Date().toISOString() });
+    });
+    state.workshopRegOpen[workshopId]=false;
+    showToast('تم تسجيلك في الورشة ✅');
+    render();
+  }catch(e){
+    if(submitBtn) submitBtn.disabled = false;
+    if(e && e.message==='FULL'){ showToast('عذرًا، اكتملت المقاعد لهذه الورشة'); }
+    else{ console.error(e); showToast('حدث خطأ، حاول مرة أخرى'); }
+  }
+}
+
+/* ============================================================
+   ACTIONS — ADMIN AUTH
+============================================================ */
+async function adminLoginSubmit(form){
+  const email = form.email.value.trim();
+  const password = form.p.value;
+  state.gateBusy = true; state.gateError=''; render();
+  try{
+    await signInWithEmailAndPassword(auth, email, password);
+    state.gateMode = null;
+    state.view = 'admin';
+  }catch(e){
+    state.gateError = mapAuthError(e.code);
+  }
+  state.gateBusy = false;
+  render();
+}
+async function forgotPassword(email){
+  if(!email){ showToast('أدخل بريدك الإلكتروني أولاً'); return; }
+  try{ await sendPasswordResetEmail(auth, email); }
+  catch(e){ console.error(e); }
+  showToast('إذا كان البريد مسجلاً لدينا، ستصلك رسالة لإعادة تعيين كلمة المرور');
+}
+function openAdminGate(){
+  if(state.adminUnlocked){ state.view='admin'; render(); return; }
+  state.gateMode='login';
+  state.gateError='';
+  render();
+}
+async function adminLogout(){
+  await signOut(auth);
+  state.view='site'; state.adminTab='settings';
+  render();
+}
+
+/* ============================================================
+   ACTIONS — ADMIN: SETTINGS
+============================================================ */
+async function saveSettings(form){
+  const updated = {
+    phone: form.phone.value.trim(),
+    email: form.email.value.trim(),
+    bio: form.bio.value.trim(),
+    profileImageUrl: form.profileImageUrl.value.trim(),
+    focusAreas: form.focusAreas.value.split(',').map(s=>s.trim()).filter(Boolean)
+  };
+  try{
+    await setDoc(docRef('settings','main'), updated, {merge:true});
+    showToast('تم حفظ الإعدادات');
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ في الحفظ، حاول مرة أخرى');
+  }
+}
+
+/* ============================================================
+   ACTIONS — ADMIN: SLOTS
+============================================================ */
+async function addSlot(form){
+  const date=form.date.value, time=form.time.value, duration=form.duration.value;
+  if(!date || !time){ showToast('حدد التاريخ والوقت'); return; }
+  try{
+    await addDoc(col('slots'), {date, time, duration, booked:false});
+    form.reset();
+    showToast('تمت إضافة الموعد');
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ، حاول مرة أخرى');
+  }
+}
+async function deleteSlot(id){
+  const slot = data.slots.find(s=>s.id===id);
+  if(slot && slot.booked){ showToast('لا يمكن حذف موعد محجوز — ألغ الحجز أولاً من تبويب الحجوزات'); return; }
+  if(!confirm('حذف هذا الموعد؟')) return;
+  try{
+    await deleteDoc(docRef('slots', id));
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ، حاول مرة أخرى');
+  }
+}
+
+/* ============================================================
+   ACTIONS — ADMIN: BOOKINGS
+============================================================ */
+async function setBookingStatus(id, status){
+  const b = data.bookings.find(x=>x.id===id);
+  if(!b) return;
+  try{
+    await updateDoc(docRef('bookings', id), { status });
+    if(status==='cancelled' && b.slotId){
+      await updateDoc(docRef('slots', b.slotId), { booked:false });
+    }
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ، حاول مرة أخرى');
+  }
+}
+async function deleteBooking(id){
+  if(!confirm('حذف هذا الحجز نهائيًا؟')) return;
+  const b = data.bookings.find(x=>x.id===id);
+  try{
+    await deleteDoc(docRef('bookings', id));
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ في حذف الحجز');
+    return;
+  }
+  if(b && b.status!=='cancelled' && b.slotId){
+    try{ await updateDoc(docRef('slots', b.slotId), { booked:false }); }
+    catch(e){ console.error('slot free failed', e); }
+  }
+}
+
+/* ============================================================
+   GENERIC CRUD (articles / books / workshops / testimonials)
+============================================================ */
+const CRUD = {
+  articles:{
+    title:'المقالات', singular:'مقال',
+    fields:[
+      {name:'title', label:'العنوان', type:'text', required:true},
+      {name:'summary', label:'ملخص قصير', type:'text', required:false},
+      {name:'body', label:'نص المقال', type:'textarea', required:true}
+    ]
+  },
+  books:{
+    title:'الكتب', singular:'كتاب',
+    fields:[
+      {name:'title', label:'عنوان الكتاب', type:'text', required:true},
+      {name:'description', label:'وصف مختصر', type:'textarea', required:false},
+      {name:'coverUrl', label:'رابط صورة الغلاف (اختياري)', type:'text', required:false},
+      {name:'link', label:'رابط الشراء أو التحميل (اختياري)', type:'text', required:false}
+    ]
+  },
+  workshops:{
+    title:'الورش والمحاضرات', singular:'ورشة',
+    fields:[
+      {name:'title', label:'عنوان الورشة', type:'text', required:true},
+      {name:'description', label:'وصف مختصر', type:'textarea', required:false},
+      {name:'date', label:'التاريخ', type:'date', required:false},
+      {name:'time', label:'الوقت', type:'time', required:false},
+      {name:'mode', label:'طريقة الانعقاد', type:'select', options:[['online','عن بُعد'],['onsite','حضوري']], required:false},
+      {name:'location', label:'المكان / الرابط', type:'text', required:false},
+      {name:'capacity', label:'عدد المقاعد (اختياري)', type:'number', required:false}
+    ]
+  },
+  testimonials:{
+    title:'آراء المستفيدين', singular:'رأي',
+    fields:[
+      {name:'text', label:'نص الرأي', type:'textarea', required:true},
+      {name:'name', label:'الاسم (اختياري، اتركه فارغًا للعرض كـ "مستفيد")', type:'text', required:false}
+    ]
+  }
+};
+
+async function crudSubmit(section, form, editId){
+  const cfg = CRUD[section];
+  const payload = {};
+  for(const f of cfg.fields){
+    const val = form[f.name].value.trim();
+    if(f.required && !val){ showToast('يرجى تعبئة الحقول المطلوبة'); return; }
+    payload[f.name] = val;
+  }
+  try{
+    if(editId){
+      await updateDoc(docRef(section, editId), payload);
+    }else{
+      if(section==='workshops') payload.registrationCount = 0;
+      payload.createdAt = new Date().toISOString();
+      await addDoc(col(section), payload);
+    }
+    state.openAdd[section]=false;
+    state.editing[section]=null;
+    showToast(editId? 'تم التحديث' : 'تمت الإضافة');
+    render();
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ، حاول مرة أخرى');
+  }
+}
+async function crudDelete(section, id){
+  if(!confirm('تأكيد الحذف؟')) return;
+  try{
+    await deleteDoc(docRef(section, id));
+  }catch(e){
+    console.error(e);
+    showToast('حدث خطأ، حاول مرة أخرى');
+  }
+}
+
+/* ============================================================
+   RENDER — ICONS (inline minimal svg)
+============================================================ */
+const ICONS = {
+  lock:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`,
+  video:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>`,
+  shield:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>`,
+  whatsapp:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.52 3.62 1.42 5.12L2 22l5.13-1.51a9.84 9.84 0 004.91 1.32h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm0 17.97h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.05.9.91-2.97-.2-.31a8.18 8.18 0 01-1.27-4.36c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.85 5.8 2.4a8.13 8.13 0 012.4 5.81c0 4.52-3.68 8.21-8.3 8.06zm4.5-6.13c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.96-.14.16-.29.18-.54.06-1.45-.72-2.4-1.29-3.36-2.92-.25-.43.25-.4.72-1.34.08-.16.04-.3-.03-.42-.08-.12-.6-1.45-.82-1.98-.22-.52-.44-.45-.6-.46-.16-.01-.34-.01-.52-.01-.18 0-.46.07-.7.32-.25.25-.95.93-.95 2.26 0 1.33.97 2.62 1.1 2.8.14.18 1.9 2.9 4.6 3.95 2.32.92 2.32.61 3.13.51.81-.1 1.46-.61 1.66-1.2.2-.59.2-1.09.14-1.2-.06-.1-.22-.16-.47-.27z"/></svg>`
+};
+
+/* ============================================================
+   RENDER — PUBLIC SITE SECTIONS
+============================================================ */
+function renderHeader(){
+  return `
+  <header>
+    <div class="container">
+      <div class="nav-row">
+        <div class="brand">
+          <span class="brand-name">أ.د. عبدالله المهداوي</span>
+          <span class="brand-title">استشارات نفسية</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#home" data-action="navlink">الرئيسية</a>
+          <a href="#about" data-action="navlink">نبذة</a>
+          <a href="#privacy" data-action="navlink">الخصوصية</a>
+          <a href="#articles" data-action="navlink">مقالات</a>
+          <a href="#books" data-action="navlink">كتب</a>
+          <a href="#workshops" data-action="navlink">ورش</a>
+        </nav>
+        <div class="nav-cta">
+          <a href="#booking" class="btn btn-primary btn-sm" data-action="navlink">احجز الآن</a>
+          <button class="nav-toggle" data-action="toggle-mobile-nav" aria-label="فتح القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-nav ${state.mobileNavOpen?'open':''}">
+        <a href="#home" data-action="navlink">الرئيسية</a>
+        <a href="#about" data-action="navlink">نبذة</a>
+        <a href="#privacy" data-action="navlink">الخصوصية</a>
+        <a href="#booking" data-action="navlink">الحجز</a>
+        <a href="#articles" data-action="navlink">مقالات</a>
+        <a href="#books" data-action="navlink">كتب</a>
+        <a href="#workshops" data-action="navlink">ورش</a>
+      </div>
+    </div>
+  </header>`;
+}
+
+function renderHero(){
+  return `
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <h1 class="hero-name">أ.د. عبدالله المهداوي</h1>
+      <p class="hero-role">أستاذ الإرشاد والعلاج النفسي — جامعة الملك عبدالعزيز</p>
+      <p class="hero-tagline">مساحة آمنة للحديث، ومسار علمي للتعافي.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary" data-action="navlink">ابدأ بخطوة</a>
+        <a href="#about" class="btn btn-ghost" data-action="navlink">تعرّف على د. عبدالله</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderTrustBar(){
+  return `
+  <div class="trust-bar">
+    <div class="container trust-row">
+      <span class="trust-chip">أستاذ الإرشاد والعلاج النفسي</span>
+      <span class="trust-chip">جامعة الملك عبدالعزيز</span>
+      <span class="trust-chip">ممارس مرخّص — الهيئة السعودية للتخصصات الصحية</span>
+    </div>
+  </div>`;
+}
+
+function renderAbout(){
+  const s = data.settings;
+  return `
+  <section class="section" id="about">
+    <div class="container">
+      <div class="eyebrow">نبذة</div>
+      <h2 class="section-heading">من هو د. عبدالله المهداوي؟</h2>
+      <div class="about-grid" style="margin-top:30px;">
+        <p class="about-bio">${nl2br(s.bio)}</p>
+        <div class="focus-card">
+          <h3>مجالات التركيز</h3>
+          <div class="tag-list">
+            ${s.focusAreas.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderPrivacy(){
+  return `
+  <section class="section" id="privacy" style="padding-top:0;">
+    <div class="container">
+      <div class="eyebrow">خصوصيتك أولوية</div>
+      <h2 class="section-heading">كيف نحافظ على راحتك؟</h2>
+      <div class="privacy-grid" style="margin-top:30px;">
+        <div class="privacy-card">${ICONS.shield}<h3>سرية تامة</h3><p>كل ما يُقال في الجلسة يبقى بينك وبين المختص، وفق الأصول المهنية والأخلاقية للممارسة النفسية.</p></div>
+        <div class="privacy-card">${ICONS.video}<h3>جلسات عن بُعد</h3><p>تُعقد الجلسات عبر مكالمة صوتية أو مرئية، من أي مكان يناسبك ويمنحك الخصوصية.</p></div>
+        <div class="privacy-card">${ICONS.lock}<h3>إشراف مهني</h3><p>ممارسة مرخّصة من الهيئة السعودية للتخصصات الصحية، ضمن إطار علمي وأخلاقي واضح.</p></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderBooking(){
+  const futureSlots = data.slots.filter(s=> !s.booked && (s.date > todayStr() || (s.date===todayStr())) ).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const byDate = {};
+  futureSlots.forEach(s=>{ (byDate[s.date] = byDate[s.date]||[]).push(s); });
+
+  let slotsHtml = '';
+  if(Object.keys(byDate).length===0){
+    slotsHtml = `<div class="empty-state">لا توجد مواعيد متاحة حاليًا.${data.settings.phone ? ' يمكنك التواصل مباشرة عبر واتساب لتنسيق موعد.' : ''}</div>`;
+  }else{
+    slotsHtml = Object.keys(byDate).map(date=>`
+      <div class="slot-date-group">
+        <div class="slot-date-label">${fmtDate(date)}</div>
+        <div class="slot-pills">
+          ${byDate[date].map(s=>`<button type="button" class="slot-pill ${state.selectedSlotId===s.id?'selected':''}" data-action="select-slot" data-id="${s.id}">${fmtTime(s.time)}</button>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  let formHtml = '';
+  if(state.bookingConfirmed){
+    const b = state.bookingConfirmed;
+    formHtml = `
+      <div class="confirm-box">
+        <p style="font-size:17px;margin-bottom:8px;">تم استلام طلبك ✅</p>
+        <p style="color:var(--text-muted);font-size:14px;">سيتم التواصل معك خلال 24 ساعة لتأكيد جلسة ${fmtDate(b.slotDate)} - ${fmtTime(b.slotTime)} عبر ${b.contactType==='whatsapp'?'واتساب':'البريد الإلكتروني'}.</p>
+      </div>`;
+  }else if(state.selectedSlotId){
+    formHtml = `
+      <form data-action="booking-form" style="margin-top:24px;border-top:1px solid var(--border);padding-top:24px;">
+        <div class="form-row">
+          <label>الاسم الكامل *</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="form-row">
+          <label>وسيلة التواصل المفضّلة *</label>
+          <div class="radio-group" style="margin-bottom:10px;">
+            <label><input type="radio" name="contactType" value="whatsapp" checked> واتساب</label>
+            <label><input type="radio" name="contactType" value="email"> بريد إلكتروني</label>
+          </div>
+          <input type="text" name="contact" placeholder="رقم الجوال أو البريد الإلكتروني" required>
+        </div>
+        <div class="form-row">
+          <label>ملاحظة مختصرة (اختياري)</label>
+          <textarea name="note" placeholder="أي شيء تود إخباري به قبل الجلسة"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تأكيد طلب الحجز</button>
+      </form>`;
+  }
+
+  return `
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="eyebrow">الحجز</div>
+      <h2 class="section-heading">احجز جلستك</h2>
+      <p class="section-sub">اختر الموعد المناسب لك، وسيتم التواصل معك لتأكيد الجلسة.</p>
+      <div class="booking-wrap">
+        ${slotsHtml}
+        ${formHtml}
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderArticles(){
+  let inner;
+  if(data.articles.length===0){
+    inner = `<div class="empty-state">لم تُنشر مقالات بعد — تابع هذه المساحة قريبًا.</div>`;
+  }else{
+    inner = data.articles.slice().reverse().map(a=>`
+      <div class="content-card">
+        <h3>${esc(a.title)}</h3>
+        ${state.expandedArticle===a.id
+          ? `<p>${nl2br(a.body)}</p><a class="read-more" data-action="toggle-article" data-id="${a.id}">إخفاء</a>`
+          : `<p>${esc(truncate(a.summary || a.body, 140))}</p><a class="read-more" data-action="toggle-article" data-id="${a.id}">اقرأ المزيد</a>`}
+      </div>`).join('');
+  }
+  return `
+  <section class="section" id="articles">
+    <div class="container">
+      <div class="eyebrow">مقالات</div>
+      <h2 class="section-heading">مقالات د. عبدالله</h2>
+      <p class="section-sub">قراءات قصيرة في الصحة النفسية والإرشاد.</p>
+      <div class="grid-3">${inner}</div>
+    </div>
+  </section>`;
+}
+
+function renderBooks(){
+  let inner;
+  if(data.books.length===0){
+    inner = `<div class="empty-state">لم تتم إضافة كتب بعد.</div>`;
+  }else{
+    inner = data.books.slice().reverse().map(b=>`
+      <div class="content-card">
+        <div class="book-cover">
+          ${b.coverUrl ? `<img src="${esc(b.coverUrl)}" alt="${esc(b.title)}">` : `<span>${esc(b.title)}</span>`}
+        </div>
+        <h3>${esc(b.title)}</h3>
+        ${b.description?`<p>${esc(truncate(b.description,110))}</p>`:''}
+        ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="align-self:flex-start;">رابط الكتاب</a>`:''}
+      </div>`).join('');
+  }
+  return `
+  <section class="section" id="books">
+    <div class="container">
+      <div class="eyebrow">كتب</div>
+      <h2 class="section-heading">كتب ومؤلفات</h2>
+      <div class="grid-3">${inner}</div>
+    </div>
+  </section>`;
+}
+
+function renderWorkshops(){
+  let inner;
+  if(data.workshops.length===0){
+    inner = `<div class="empty-state">لا توجد ورش مجدولة حاليًا.</div>`;
+  }else{
+    inner = data.workshops.slice().reverse().map(w=>{
+      const regCount = w.registrationCount || 0;
+      const seatsLeft = w.capacity ? Math.max(0, Number(w.capacity)-regCount) : null;
+      const isOpen = state.workshopRegOpen[w.id];
+      return `
+      <div class="content-card">
+        <h3>${esc(w.title)}</h3>
+        ${(w.date||w.time) ? `<div class="card-meta">${w.date?fmtDate(w.date):''} ${w.time?'· '+fmtTime(w.time):''}</div>`:''}
+        ${w.mode ? `<div class="card-meta">${w.mode==='online'?'عن بُعد':'حضوري'}${w.location? ' · '+esc(w.location):''}</div>`:''}
+        ${w.description?`<p>${esc(w.description)}</p>`:''}
+        ${seatsLeft!==null ? `<p class="card-meta">المقاعد المتاحة: ${seatsLeft}</p>` : ''}
+        ${isOpen ? `
+          <form data-action="workshop-reg-form" data-id="${w.id}">
+            <div class="form-row"><input type="text" name="name" placeholder="الاسم" required></div>
+            <div class="form-row"><input type="text" name="contact" placeholder="رقم الجوال أو البريد" required></div>
+            <button type="submit" class="btn btn-primary btn-sm btn-block">تأكيد التسجيل</button>
+          </form>
+        ` : `<button class="btn btn-ghost btn-sm" style="align-self:flex-start;" data-action="open-workshop-reg" data-id="${w.id}" ${seatsLeft===0?'disabled':''}>${seatsLeft===0?'اكتملت المقاعد':'سجّل الآن'}</button>`}
+      </div>`;
+    }).join('');
+  }
+  return `
+  <section class="section" id="workshops">
+    <div class="container">
+      <div class="eyebrow">ورش تدريبية</div>
+      <h2 class="section-heading">ورش ومحاضرات</h2>
+      <div class="grid-3">${inner}</div>
+    </div>
+  </section>`;
+}
+
+function renderTestimonials(){
+  if(data.testimonials.length===0) return '';
+  return `
+  <section class="section" id="testimonials" style="padding-top:0;">
+    <div class="container">
+      <div class="eyebrow">آراء المستفيدين</div>
+      <h2 class="section-heading">ما يقوله المستفيدون</h2>
+      <div class="grid-3" style="margin-top:30px;">
+        ${data.testimonials.slice().reverse().map(t=>`
+          <div class="content-card">
+            <p style="font-size:15px;">"${esc(t.text)}"</p>
+            <span class="card-meta">${esc(t.name || 'مستفيد')}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderFooter(){
+  const s = data.settings;
+  return `
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>أ.د. عبدالله المهداوي</h4>
+          <p>أستاذ الإرشاد والعلاج النفسي — جامعة الملك عبدالعزيز<br>ممارس مرخّص — الهيئة السعودية للتخصصات الصحية</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <a class="flink" href="#booking" data-action="navlink">احجز جلسة</a>
+          <a class="flink" href="#articles" data-action="navlink">مقالات</a>
+          <a class="flink" href="#workshops" data-action="navlink">ورش</a>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          ${s.phone?`<p>${esc(s.phone)}</p>`:''}
+          ${s.email?`<p>${esc(s.email)}</p>`:''}
+          ${(!s.phone && !s.email)?`<p>—</p>`:''}
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} أ.د. عبدالله المهداوي</span>
+        <a href="#" data-action="open-admin" style="opacity:.6;">لوحة التحكم</a>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function renderWhatsappFab(){
+  if(!data.settings.phone) return '';
+  const phone = data.settings.phone.replace(/[^0-9]/g,'');
+  const msg = encodeURIComponent('السلام عليكم دكتور، أرغب الاستفسار عن جلسة استشارية.');
+  return `<a class="wa-fab" href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">${ICONS.whatsapp}</a>`;
+}
+
+/* ============================================================
+   RENDER — ADMIN GATE
+============================================================ */
+function renderGate(){
+  if(!state.gateMode) return '';
+  return `
+  <div class="overlay">
+    <div class="gate-box">
+      <h2>تسجيل الدخول</h2>
+      <p class="gate-sub">لوحة تحكم د. عبدالله المهداوي</p>
+      ${state.gateError?`<p class="gate-error">${esc(state.gateError)}</p>`:''}
+      <form data-action="admin-login-form">
+        <div class="form-row"><label>البريد الإلكتروني</label><input type="email" name="email" required autofocus></div>
+        <div class="form-row"><label>كلمة المرور</label><input type="password" name="p" required></div>
+        <div class="gate-actions">
+          <button type="submit" class="btn btn-primary btn-block" ${state.gateBusy?'disabled':''}>${state.gateBusy?'جارٍ الدخول...':'دخول'}</button>
+        </div>
+      </form>
+      <button class="btn btn-ghost btn-sm" style="margin-top:14px;" data-action="forgot-password">نسيت كلمة المرور؟</button>
+      <button class="btn btn-ghost btn-sm" style="margin-top:6px;" data-action="close-gate">إلغاء</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RENDER — ADMIN DASHBOARD
+============================================================ */
+const ADMIN_TABS = [
+  ['settings','الإعدادات'],['slots','المواعيد'],['bookings','الحجوزات'],
+  ['articles','المقالات'],['books','الكتب'],['workshops','الورش'],
+  ['testimonials','التقييمات'],['security','الأمان']
+];
+
+function renderAdmin(){
+  return `
+  <div class="admin-shell">
+    <div class="container">
+      <div class="admin-top">
+        <span class="admin-title">لوحة التحكم</span>
+        <div style="display:flex;gap:10px;">
+          <a href="#" data-action="goto-site" class="btn btn-ghost btn-sm">عرض الموقع</a>
+          <button data-action="admin-logout" class="btn btn-ghost btn-sm">تسجيل الخروج</button>
+        </div>
+      </div>
+      <div class="admin-tabs">
+        ${ADMIN_TABS.map(([k,l])=>`<button class="admin-tab-btn ${state.adminTab===k?'active':''}" data-action="admin-tab" data-tab="${k}">${l}</button>`).join('')}
+      </div>
+      <div class="admin-panel">
+        ${renderAdminTab()}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAdminTab(){
+  switch(state.adminTab){
+    case 'settings': return renderAdminSettings();
+    case 'slots': return renderAdminSlots();
+    case 'bookings': return renderAdminBookings();
+    case 'security': return renderAdminSecurity();
+    default: return renderAdminCrud(state.adminTab);
+  }
+}
+
+function renderAdminSettings(){
+  const s = data.settings;
+  return `
+  <div class="admin-card">
+    <h3>الإعدادات العامة</h3>
+    <form data-action="settings-form" style="margin-top:18px;">
+      <div class="row-2">
+        <div class="form-row"><label>رقم الجوال (واتساب)</label><input type="text" name="phone" value="${esc(s.phone)}" placeholder="9665XXXXXXXX"></div>
+        <div class="form-row"><label>البريد الإلكتروني</label><input type="email" name="email" value="${esc(s.email)}"></div>
+      </div>
+      <div class="form-row"><label>النبذة التعريفية</label><textarea name="bio" rows="4">${esc(s.bio)}</textarea></div>
+      <div class="form-row"><label>مجالات التركيز (مفصولة بفاصلة)</label><input type="text" name="focusAreas" value="${esc(s.focusAreas.join(', '))}"></div>
+      <div class="form-row"><label>رابط صورة شخصية (اختياري)</label><input type="text" name="profileImageUrl" value="${esc(s.profileImageUrl)}"></div>
+      <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+    </form>
+  </div>`;
+}
+
+function renderAdminSlots(){
+  const sorted = data.slots.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  return `
+  <div class="admin-card">
+    <h3>إضافة موعد متاح</h3>
+    <form data-action="slot-form" style="margin-top:18px;">
+      <div class="row-2">
+        <div class="form-row"><label>التاريخ</label><input type="date" name="date" min="${todayStr()}" required></div>
+        <div class="form-row"><label>الوقت</label><input type="time" name="time" required></div>
+      </div>
+      <div class="form-row" style="max-width:220px;">
+        <label>مدة الجلسة</label>
+        <select name="duration"><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60" selected>60 دقيقة</option></select>
+      </div>
+      <button type="submit" class="btn btn-primary">إضافة الموعد</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <h3>المواعيد (${sorted.length})</h3>
+    <div style="margin-top:10px;">
+      ${sorted.length===0 ? `<p class="list-item-sub">لا توجد مواعيد مضافة.</p>` : sorted.map(s=>`
+        <div class="list-item">
+          <div class="list-item-main">
+            <div class="list-item-title">${fmtDate(s.date)} — ${fmtTime(s.time)}</div>
+            <div class="list-item-sub">${s.duration} دقيقة</div>
+          </div>
+          <div class="list-item-actions">
+            <span class="badge ${s.booked?'badge-cancelled':'badge-confirmed'}">${s.booked?'محجوز':'متاح'}</span>
+            <button class="btn btn-danger btn-sm" data-action="delete-slot" data-id="${s.id}">حذف</button>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAdminBookings(){
+  const sorted = data.bookings.slice().sort((a,b)=> b.createdAt.localeCompare(a.createdAt));
+  const badgeClass = {pending:'badge-pending', confirmed:'badge-confirmed', cancelled:'badge-cancelled'};
+  const badgeText = {pending:'بانتظار التأكيد', confirmed:'مؤكد', cancelled:'ملغى'};
+  return `
+  <div class="admin-card">
+    <h3>الحجوزات (${sorted.length})</h3>
+    <div style="margin-top:10px;">
+      ${sorted.length===0 ? `<p class="list-item-sub">لا توجد حجوزات بعد.</p>` : sorted.map(b=>`
+        <div class="list-item">
+          <div class="list-item-main">
+            <div class="list-item-title">${esc(b.name)} — ${fmtDate(b.slotDate)} ${fmtTime(b.slotTime)}</div>
+            <div class="list-item-sub">${b.contactType==='whatsapp'?'واتساب':'بريد'}: ${esc(b.contact)}${b.note?' · '+esc(b.note):''}</div>
+          </div>
+          <div class="list-item-actions" style="flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge ${badgeClass[b.status]}">${badgeText[b.status]}</span>
+            ${b.status==='pending'?`<button class="btn btn-ghost btn-sm" data-action="booking-status" data-id="${b.id}" data-status="confirmed">تأكيد</button>`:''}
+            ${b.status!=='cancelled'?`<button class="btn btn-ghost btn-sm" data-action="booking-status" data-id="${b.id}" data-status="cancelled">إلغاء</button>`:''}
+            <button class="btn btn-danger btn-sm" data-action="delete-booking" data-id="${b.id}">حذف</button>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAdminSecurity(){
+  return `
+  <div class="admin-card">
+    <h3>الأمان وتسجيل الدخول</h3>
+    <p class="list-item-sub" style="margin-top:10px;">مسجّل الدخول حاليًا بالبريد: ${esc(state.currentUserEmail||'')}</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:14px;" data-action="reset-own-password">إرسال رابط تغيير كلمة المرور إلى بريدي</button>
+    <p class="gate-note" style="margin-top:18px;">إضافة حساب جديد أو حذفه يتم من Firebase Console ← Authentication. الحماية الفعلية للبيانات مصدرها قواعد Firestore Security Rules، وليس هذه الصفحة وحدها — تأكد من نشرها كما في ملف firestore.rules المرفق.</p>
+  </div>`;
+}
+
+function renderAdminCrud(section){
+  const cfg = CRUD[section];
+  const isAdding = state.openAdd[section];
+  const editId = state.editing[section];
+  const items = data[section].slice().reverse();
+
+  function fieldHtml(f, value){
+    value = value!==undefined ? value : '';
+    if(f.type==='textarea') return `<div class="form-row"><label>${f.label}</label><textarea name="${f.name}" ${f.required?'required':''}>${esc(value)}</textarea></div>`;
+    if(f.type==='select') return `<div class="form-row"><label>${f.label}</label><select name="${f.name}">${f.options.map(([v,l])=>`<option value="${v}" ${value===v?'selected':''}>${l}</option>`).join('')}</select></div>`;
+    return `<div class="form-row"><label>${f.label}</label><input type="${f.type}" name="${f.name}" value="${esc(value)}" ${f.required?'required':''}></div>`;
+  }
+
+  function formBlock(editItem){
+    const id = editItem ? editItem.id : '';
+    return `
+      <form data-action="crud-form" data-section="${section}" data-id="${id}" style="margin-top:18px;">
+        ${cfg.fields.map(f=>fieldHtml(f, editItem? editItem[f.name] : '')).join('')}
+        <div style="display:flex;gap:10px;">
+          <button type="submit" class="btn btn-primary">${editItem?'حفظ التعديل':'إضافة'}</button>
+          <button type="button" class="btn btn-ghost" data-action="crud-cancel" data-section="${section}">إلغاء</button>
+        </div>
+      </form>`;
+  }
+
+  let addPanel = '';
+  if(isAdding){
+    addPanel = `<div class="admin-card"><h3>إضافة ${cfg.singular} جديد</h3>${formBlock(null)}</div>`;
+  }
+
+  let listHtml = items.map(item=>{
+    if(editId===item.id){
+      return `<div class="admin-card"><h3>تعديل ${cfg.singular}</h3>${formBlock(item)}</div>`;
+    }
+    const title = item.title || (item.text ? truncate(item.text,60) : '');
+    let sub = '';
+    if(section==='workshops'){
+      const regCount = item.registrationCount || 0;
+      sub = `${item.date?fmtDate(item.date)+' · ':''}${regCount} مسجّل`;
+    }else if(section==='testimonials'){
+      sub = item.name || 'مستفيد';
+    }else{
+      sub = item.summary || item.description || '';
+      sub = truncate(sub, 80);
+    }
+    return `
+      <div class="list-item">
+        <div class="list-item-main">
+          <div class="list-item-title">${esc(title)}</div>
+          ${sub?`<div class="list-item-sub">${esc(sub)}</div>`:''}
+        </div>
+        <div class="list-item-actions">
+          <button class="btn btn-ghost btn-sm" data-action="crud-edit" data-section="${section}" data-id="${item.id}">تعديل</button>
+          <button class="btn btn-danger btn-sm" data-action="crud-delete" data-section="${section}" data-id="${item.id}">حذف</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+  ${addPanel}
+  <div class="admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>${cfg.title} (${items.length})</h3>
+      ${!isAdding?`<button class="btn btn-ghost btn-sm" data-action="crud-open-add" data-section="${section}">+ إضافة ${cfg.singular}</button>`:''}
+    </div>
+    <div style="margin-top:10px;">
+      ${items.length===0 ? `<p class="list-item-sub">لا يوجد محتوى مضاف حتى الآن.</p>` : listHtml}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   MASTER RENDER
+============================================================ */
+function renderSetupNeeded(){
+  return `
+  <div class="container" style="padding-block:90px;max-width:620px;">
+    <div class="eyebrow">إعداد مطلوب</div>
+    <h2 class="section-heading">الموقع بحاجة لربط Firebase أولاً</h2>
+    <p class="section-sub" style="margin-top:14px;max-width:none;">
+      افتح ملف الموقع وابحث في بداية كود الجافاسكربت عن المتغيّر <code style="color:var(--gold-bright);">firebaseConfig</code>،
+      ثم استبدل القيم بإعدادات مشروعك (Firebase Console ← إعدادات المشروع ← تطبيقات الويب).
+      بعدها أعد رفع الملف.
+    </p>
+  </div>`;
+}
+function render(){
+  const app = document.getElementById('app');
+  let html = '';
+  if(CONFIG_MISSING){
+    html = renderSetupNeeded();
+  }else if(state.view==='admin' && state.adminUnlocked){
+    html = renderAdmin();
+  }else{
+    html = renderHeader()+renderHero()+renderTrustBar()+renderAbout()+renderPrivacy()+renderBooking()+renderArticles()+renderBooks()+renderWorkshops()+renderTestimonials()+renderFooter()+renderWhatsappFab();
+  }
+  if(!CONFIG_MISSING) html += renderGate();
+  if(state.toast) html += `<div class="toast">${esc(state.toast)}</div>`;
+  app.innerHTML = html;
+}
+
+/* ============================================================
+   EVENT DELEGATION
+============================================================ */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const action = el.dataset.action;
+
+  if(action==='toggle-mobile-nav'){ state.mobileNavOpen=!state.mobileNavOpen; render(); return; }
+  if(action==='navlink'){
+    state.mobileNavOpen=false;
+    const target=document.querySelector(el.getAttribute('href'));
+    render();
+    setTimeout(()=>{ if(target) target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }, 30);
+    return;
+  }
+  if(action==='select-slot'){
+    state.selectedSlotId = state.selectedSlotId===el.dataset.id ? null : el.dataset.id;
+    state.bookingConfirmed=null;
+    render(); return;
+  }
+  if(action==='toggle-article'){
+    state.expandedArticle = state.expandedArticle===el.dataset.id ? null : el.dataset.id;
+    render(); return;
+  }
+  if(action==='open-workshop-reg'){ state.workshopRegOpen[el.dataset.id]=true; render(); return; }
+  if(action==='open-admin'){ e.preventDefault(); openAdminGate(); return; }
+  if(action==='close-gate'){ state.gateMode=null; render(); return; }
+  if(action==='forgot-password'){
+    const emailInput = document.querySelector('[data-action="admin-login-form"] input[name=email]');
+    forgotPassword(emailInput ? emailInput.value.trim() : '');
+    return;
+  }
+  if(action==='reset-own-password'){ forgotPassword(state.currentUserEmail); return; }
+  if(action==='goto-site'){ e.preventDefault(); state.view='site'; render(); return; }
+  if(action==='admin-logout'){ adminLogout(); return; }
+  if(action==='admin-tab'){ state.adminTab=el.dataset.tab; render(); return; }
+  if(action==='delete-slot'){ deleteSlot(el.dataset.id); return; }
+  if(action==='booking-status'){ setBookingStatus(el.dataset.id, el.dataset.status); return; }
+  if(action==='delete-booking'){ deleteBooking(el.dataset.id); return; }
+  if(action==='crud-open-add'){ state.openAdd[el.dataset.section]=true; state.editing[el.dataset.section]=null; render(); return; }
+  if(action==='crud-cancel'){ state.openAdd[el.dataset.section]=false; state.editing[el.dataset.section]=null; render(); return; }
+  if(action==='crud-edit'){ state.editing[el.dataset.section]=el.dataset.id; state.openAdd[el.dataset.section]=false; render(); return; }
+  if(action==='crud-delete'){ crudDelete(el.dataset.section, el.dataset.id); return; }
+});
+
+document.addEventListener('submit', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  e.preventDefault();
+  const action = el.dataset.action;
+  const form = el;
+
+  if(action==='admin-login-form'){ adminLoginSubmit(form); return; }
+  if(action==='booking-form'){ submitBooking(form); return; }
+  if(action==='workshop-reg-form'){ registerWorkshop(el.dataset.id, form); return; }
+  if(action==='settings-form'){ saveSettings(form); return; }
+  if(action==='slot-form'){ addSlot(form); return; }
+  if(action==='crud-form'){ crudSubmit(el.dataset.section, form, el.dataset.id || null); return; }
+});
+
+init();
+</script>
+</body>
+</html>
